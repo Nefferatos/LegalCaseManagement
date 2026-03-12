@@ -6,8 +6,66 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-const API_URL = 'http://localhost:5038/api/cases';
+const API_URL = "https://legalcasemanagement-3.onrender.com/api/cases";
 
+// Get all cases
+async function getAllCases() {
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) throw new Error("Failed to fetch cases");
+    const data = await response.json();
+    console.log(data); // Replace with UI rendering
+  } catch (error) {
+    console.error("Error fetching cases:", error);
+  }
+}
+
+// Get a single case by ID
+async function getCaseById(id) {
+  try {
+    const response = await fetch(`${API_URL}/${id}`);
+    if (!response.ok) throw new Error("Failed to fetch case");
+    const data = await response.json();
+    console.log(data); // Replace with UI rendering
+  } catch (error) {
+    console.error("Error fetching case:", error);
+  }
+}
+
+// Create a new case
+async function createCase(newCase) {
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newCase),
+    });
+    if (!response.ok) throw new Error("Failed to create case");
+    const data = await response.json();
+    console.log("Created case:", data);
+  } catch (error) {
+    console.error("Error creating case:", error);
+  }
+}
+
+// Update a case
+async function updateCase(id, updatedCase) {
+  try {
+    const response = await fetch(`${API_URL}/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updatedCase),
+    });
+    if (!response.ok) throw new Error("Failed to update case");
+    const data = await response.json();
+    console.log("Updated case:", data);
+  } catch (error) {
+    console.error("Error updating case:", error);
+  }
+}
+
+// Example usage
+getAllCases();
 // GET all cases via API (backend)
 app.get('/api/cases', async (req, res) => {
   try {
